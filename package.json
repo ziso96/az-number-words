@@ -2,14 +2,38 @@
   "name": "az-number-words",
   "version": "1.0.0",
   "description": "Convert numbers and money amounts to Azerbaijani words (\"on iki manat əlli qəpik\").",
-  "keywords": ["azerbaijani", "number-to-words", "money", "invoice", "azn", "manat"],
+  "keywords": [
+    "azerbaijani",
+    "number-to-words",
+    "money",
+    "invoice",
+    "azn",
+    "manat"
+  ],
   "author": "Zülfü İsayev (https://zulfu.bulud.site)",
+  "homepage": "https://github.com/ziso96/az-number-words#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ziso96/az-number-words.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ziso96/az-number-words/issues"
+  },
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
-  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
