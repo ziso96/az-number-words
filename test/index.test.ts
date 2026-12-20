@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moneyToWords, toWords } from "../src/index";
+import { capitalizeFirst, moneyToWords, toWords } from "../src/index";
 
 describe("toWords", () => {
   it.each([
@@ -53,6 +53,15 @@ describe("moneyToWords", () => {
 
   it("supports custom units", () => {
     expect(moneyToWords("10", { major: "dollar", minor: "sent", showZeroMinor: true })).toBe("on dollar sıfır sent");
+  });
+
+  it("capitalizes by Azerbaijani rules", () => {
+    expect(moneyToWords("2", { capitalize: true })).toBe("İki manat");
+    expect(moneyToWords("20.05", { capitalize: true })).toBe("İyirmi manat beş qəpik");
+    expect(moneyToWords("-3", { capitalize: true })).toBe("Mənfi üç manat");
+    expect(moneyToWords("2")).toBe("iki manat");
+    expect(capitalizeFirst("ıldırım")).toBe("Ildırım");
+    expect(capitalizeFirst("")).toBe("");
   });
 
   it("rejects invalid input", () => {

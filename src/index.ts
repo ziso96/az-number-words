@@ -27,6 +27,14 @@ export interface MoneyOptions {
   minor?: string;
   /** Say "sıfır qəpik" when there are no cents. Default false. */
   showZeroMinor?: boolean;
+  /** Start with a capital letter, as invoices and contracts do. Default false. */
+  capitalize?: boolean;
+}
+
+/** Makes the first letter a capital by Azerbaijani rules: "iki" -> "İki", not "Iki". */
+export function capitalizeFirst(text: string): string {
+  const [first = "", ...rest] = text;
+  return (first === "i" ? "İ" : first === "ı" ? "I" : first.toUpperCase()) + rest.join("");
 }
 
 function belowThousand(n: number): string {
@@ -88,9 +96,10 @@ function parseAmount(amount: string | number | bigint): { negative: boolean; who
 
 /** Converts a money amount to words, e.g. "1 250,05" -> "min iki yüz əlli manat beş qəpik". */
 export function moneyToWords(amount: string | number | bigint, options: MoneyOptions = {}): string {
-  const { major = "manat", minor = "qəpik", showZeroMinor = false } = options;
+  const { major = "manat", minor = "qəpik", showZeroMinor = false, capitalize = false } = options;
   const { negative, whole, cents } = parseAmount(amount);
   let text = `${toWords(whole)} ${major}`;
   if (cents > 0 || showZeroMinor) text += ` ${toWords(cents)} ${minor}`;
-  return negative ? `${MINUS} ${text}` : text;
+  if (negative) text = `${MINUS} ${text}`;
+  return capitalize ? capitalizeFirst(text) : text;
 }
