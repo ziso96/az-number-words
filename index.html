@@ -28,13 +28,19 @@
 <div class="wrap">
   <p><a href="../">← All projects</a></p>
   <h1>az-number-words <span class="muted">(TypeScript)</span></h1>
-  <p class="muted">Spells numbers and money amounts out in Azerbaijani words. Converts as you type, in the browser.</p>
+  <p class="muted">Spells numbers and money amounts out in Azerbaijani, English or Russian words. Converts as you type, in the browser.</p>
 
   <div class="box">
     <div class="row">
       <input id="amount" value="1 250,05" aria-label="Number or amount" autofocus>
-      <select id="mode" aria-label="Rejim">
-        <option value="money">Amount (manat)</option>
+      <select id="lang" aria-label="Language">
+        <option value="az">Azərbaycanca</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+      <select id="mode" aria-label="What to write">
+        <option value="AZN">AZN</option><option value="USD">USD</option><option value="EUR">EUR</option>
+        <option value="GBP">GBP</option><option value="TRY">TRY</option><option value="RUB">RUB</option>
         <option value="number">Whole number</option>
       </select>
     </div>
@@ -51,6 +57,7 @@
   import { moneyToWords, toWords } from "./dist/index.js";
 
   const amount = document.getElementById("amount");
+  const lang = document.getElementById("lang");
   const mode = document.getElementById("mode");
   const result = document.getElementById("result");
   const code = document.getElementById("code");
@@ -61,11 +68,11 @@
       if (mode.value === "number") {
         const clean = v.replace(/\s/g, "");
         if (!/^-?\d+$/.test(clean)) throw new Error("Enter a whole number.");
-        result.textContent = toWords(BigInt(clean));
-        code.textContent = `toWords(${clean}n);`;
+        result.textContent = toWords(BigInt(clean), { lang: lang.value });
+        code.textContent = `toWords(${clean}n, { lang: "${lang.value}" });`;
       } else {
-        result.textContent = moneyToWords(v);
-        code.textContent = `moneyToWords(${JSON.stringify(v)});`;
+        result.textContent = moneyToWords(v, { lang: lang.value, currency: mode.value });
+        code.textContent = `moneyToWords(${JSON.stringify(v)}, { lang: "${lang.value}", currency: "${mode.value}" });`;
       }
     } catch (e) {
       result.innerHTML = "";
@@ -80,10 +87,11 @@
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = ex;
-    b.onclick = () => { amount.value = ex; mode.value = "money"; render(); };
+    b.onclick = () => { amount.value = ex; if (mode.value === "number") mode.value = "AZN"; render(); };
     document.getElementById("examples").append(b);
   }
   amount.addEventListener("input", render);
+  lang.addEventListener("change", render);
   mode.addEventListener("change", render);
   render();
 </script>

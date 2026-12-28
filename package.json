@@ -1,9 +1,11 @@
 {
   "name": "az-number-words",
-  "version": "1.1.0",
-  "description": "Convert numbers and money amounts to Azerbaijani words (\"on iki manat əlli qəpik\").",
+  "version": "1.2.0",
+  "description": "Convert numbers and money amounts to words in Azerbaijani, English and Russian (\"on iki manat əlli qəpik\").",
   "keywords": [
     "azerbaijani",
+    "russian",
+    "english",
     "number-to-words",
     "money",
     "invoice",
